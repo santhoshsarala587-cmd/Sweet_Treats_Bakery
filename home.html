@@ -1,0 +1,301 @@
+k<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Treats Bakery — Handcrafted Cakes &amp; Pastries in Bengaluru</title>
+<meta name="description" content="Fresh handcrafted cakes, cupcakes, pastries and cookies in Koramangala, Bengaluru. Order online or design your own custom cake.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'">
+        <span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart">
+        <i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Total: <span id="cartTotal">₹0</span></div>
+        <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<main id="main">
+    <!-- Hero -->
+    <section class="banner-slider" id="bannerSlider" aria-roledescription="carousel" aria-label="Featured cakes and offers">
+        <div class="banner-track">
+        <article class="banner-slide active" style="--bg:linear-gradient(115deg,#f6d3df,#d9a2bd);--ink:#5a1a3a;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 1 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/pink-bow-bridal-cake-them4732flav-AA.jpg?tr=w-720" alt="Bridal Celebrations: Celebrate Bride-to-Be" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Bridal Celebrations</span>
+                    <h1>Celebrate <em>Bride-to-Be</em></h1>
+                    <p>with a perfect cake</p>
+                    <a class="btn-primary" href="menu.html?occ=wedding">Order Now</a>
+                </div>
+            </div>
+        </article>
+        <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffe3c8,#f2a98f);--ink:#5a2210;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 2 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/choco-ferrero-cake-cake4741ferr-A.jpg.jpg?tr=w-720" alt="Birthday Specials: Make Birthdays Unforgettable" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Birthday Specials</span>
+                    <h2>Make Birthdays <em>Unforgettable</em></h2>
+                    <p>drip cakes, truffles and more, baked fresh</p>
+                    <a class="btn-primary" href="menu.html?occ=birthday-cakes">Order Now</a>
+                </div>
+            </div>
+        </article>
+        <article class="banner-slide" style="--bg:linear-gradient(115deg,#e6dcff,#c4b0ee);--ink:#3b2470;--accent:#e8705a" aria-roledescription="slide" aria-label="Slide 3 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/starry-unicorn-fondant-cake-bg-them3768flav-AA_0.jpg?tr=w-720" alt="Kids Party Cakes: Magical Cakes for Little Dreamers" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Kids Party Cakes</span>
+                    <h2>Magical Cakes for <em>Little Dreamers</em></h2>
+                    <p>unicorns, princesses, superheroes and more</p>
+                    <a class="btn-primary" href="menu.html?cat=theme&sub=all-kids">Order Now</a>
+                </div>
+            </div>
+        </article>
+        <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffd9e6,#f4a3c0);--ink:#6a1f3f;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 4 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/heart-swirls-two-tiered-bento-cake-bento5800flav-A_0.jpg?tr=w-720" alt="Bento Cakes: Tiny Cakes, Big Feelings" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Bento Cakes</span>
+                    <h2>Tiny Cakes, <em>Big Feelings</em></h2>
+                    <p>mini bento cakes from &#8377;399</p>
+                    <a class="btn-primary" href="menu.html?cat=bento">Order Now</a>
+                </div>
+            </div>
+        </article>
+        <article class="banner-slide" style="--bg:linear-gradient(115deg,#d8f0dd,#8fcfa0);--ink:#173d24;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 5 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/messi-magic-football-cake-them4643flav-AA.jpg?tr=w-720" alt="Football Fever: Game On with Football Cakes" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Football Fever</span>
+                    <h2>Game On with <em>Football Cakes</em></h2>
+                    <p>jerseys, pitches and goals, made to order</p>
+                    <a class="btn-primary" href="menu.html?cat=theme&sub=football">Order Now</a>
+                </div>
+            </div>
+        </article>
+        <article class="banner-slide" style="--bg:linear-gradient(115deg,#fff0c9,#f5c76b);--ink:#5a3410;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 6 of 6">
+            <div class="banner-inner">
+                <div class="banner-visual"><img src="https://bkmedia.bakingo.com/Rose-N-Butterfly-Designer-Cake-bg-theme3892flav-A_0.jpg?tr=w-720" alt="Custom Cakes: Design Your Dream Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <div class="banner-copy">
+                    <span class="banner-kicker">Custom Cakes</span>
+                    <h2>Design Your <em>Dream Cake</em></h2>
+                    <p>tell us your idea and we will bake it</p>
+                    <a class="btn-primary" href="custom-cake.html">Design Now</a>
+                </div>
+            </div>
+        </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 4" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 5" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 6" aria-selected="false"></button></div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-strip reveal">
+        <div class="stat-item"><span class="stat-num" id="happyCustomers">0</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-item"><span class="stat-num" id="varietiesNum">0</span><span class="stat-label">Varieties</span></div>
+        <div class="stat-item"><span class="stat-num" id="yearsNum">0</span><span class="stat-label">Years Experience</span></div>
+        <div class="stat-item"><span class="stat-num" id="ratingNum">0</span><span class="stat-label">Avg Rating</span></div>
+    </section>
+
+
+    <!-- Shop by category -->
+    <section class="section cat-tiles-section">
+        <div class="section-header reveal">
+            <span class="section-tag">Shop By Category</span>
+            <h2>Find Your <em>Perfect Treat</em></h2>
+            <p class="section-desc">Bento, theme cakes and desserts. Pick a category and explore.</p>
+        </div>
+        <div class="cat-tiles">
+            <a class="cat-tile reveal" href="menu.html?cat=cakes" data-anim="zoom">
+                <img src="https://bkmedia.bakingo.com/choco-truffle-cake0005choc-CC.jpg?tr=w-560" alt="Cakes" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)">
+                <span class="cat-tile-shade"></span>
+                <span class="cat-tile-text"><strong>Cakes</strong><small>Classic, fruit &amp; fresh-cream</small></span>
+                <span class="cat-tile-go"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a class="cat-tile reveal" href="menu.html?cat=bento" data-anim="zoom">
+                <img src="https://bkmedia.bakingo.com/milk-choco-bento-cake-cake4772choco-BB_0.jpg?tr=w-560" alt="Bento Cakes" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)">
+                <span class="cat-tile-shade"></span>
+                <span class="cat-tile-text"><strong>Bento Cakes</strong><small>Tiny cakes, big feelings</small></span>
+                <span class="cat-tile-go"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a class="cat-tile reveal" href="menu.html?cat=theme" data-anim="zoom">
+                <img src="https://bkmedia.bakingo.com/jungle-paradise-theme-cake-bg-them3340flav-BB.jpg?tr=w-560" alt="Theme Cakes" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)">
+                <span class="cat-tile-shade"></span>
+                <span class="cat-tile-text"><strong>Theme Cakes</strong><small>Characters, kids &amp; grown-ups</small></span>
+                <span class="cat-tile-go"><i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a class="cat-tile reveal" href="menu.html?cat=desserts" data-anim="zoom">
+                <img src="https://bkmedia.bakingo.com/choco-mud-single-jar-cake-jar3543chocmum-b.jpg?tr=w-560" alt="Desserts &amp; Jars" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)">
+                <span class="cat-tile-shade"></span>
+                <span class="cat-tile-text"><strong>Desserts &amp; Jars</strong><small>Jar cakes, pastries, brownies</small></span>
+                <span class="cat-tile-go"><i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Theme marquee -->
+    <section class="theme-marquee reveal" aria-label="Popular cake themes">
+        <div class="marquee-track"><div class="marquee-row"><a href="menu.html?cat=theme&sub=spiderman">Spiderman</a><a href="menu.html?cat=theme&sub=unicorn">Unicorn</a><a href="menu.html?cat=theme&sub=barbie">Barbie</a><a href="menu.html?cat=theme&sub=avenger">Avenger</a><a href="menu.html?cat=theme&sub=peppa-pig">Peppa Pig</a><a href="menu.html?cat=theme&sub=doraemon">Doraemon</a><a href="menu.html?cat=theme&sub=cocomelon">Cocomelon</a><a href="menu.html?cat=theme&sub=cricket">Cricket</a><a href="menu.html?cat=theme&sub=football">Football</a><a href="menu.html?cat=theme&sub=princess">Princess</a><a href="menu.html?cat=theme&sub=jungle">Jungle</a><a href="menu.html?cat=theme&sub=butterfly">Butterfly</a><a href="menu.html?cat=theme&sub=dinosaur">Dinosaur</a><a href="menu.html?cat=theme&sub=moana">Moana</a><a href="menu.html?cat=theme&sub=naruto">Naruto</a><a href="menu.html?cat=theme&sub=baby-shark">Baby Shark</a><a href="menu.html?cat=theme&sub=rainbow">Rainbow</a><a href="menu.html?cat=theme&sub=car">Car</a></div><div class="marquee-row" aria-hidden="true"><a href="menu.html?cat=theme&sub=spiderman">Spiderman</a><a href="menu.html?cat=theme&sub=unicorn">Unicorn</a><a href="menu.html?cat=theme&sub=barbie">Barbie</a><a href="menu.html?cat=theme&sub=avenger">Avenger</a><a href="menu.html?cat=theme&sub=peppa-pig">Peppa Pig</a><a href="menu.html?cat=theme&sub=doraemon">Doraemon</a><a href="menu.html?cat=theme&sub=cocomelon">Cocomelon</a><a href="menu.html?cat=theme&sub=cricket">Cricket</a><a href="menu.html?cat=theme&sub=football">Football</a><a href="menu.html?cat=theme&sub=princess">Princess</a><a href="menu.html?cat=theme&sub=jungle">Jungle</a><a href="menu.html?cat=theme&sub=butterfly">Butterfly</a><a href="menu.html?cat=theme&sub=dinosaur">Dinosaur</a><a href="menu.html?cat=theme&sub=moana">Moana</a><a href="menu.html?cat=theme&sub=naruto">Naruto</a><a href="menu.html?cat=theme&sub=baby-shark">Baby Shark</a><a href="menu.html?cat=theme&sub=rainbow">Rainbow</a><a href="menu.html?cat=theme&sub=car">Car</a></div></div>
+    </section>
+
+    <!-- Shop by occasion -->
+    <section class="section occ-section">
+        <div class="section-header reveal">
+            <span class="section-tag">Every Occasion</span>
+            <h2>Celebrate <em>Every Moment</em></h2>
+        </div>
+        <div class="occ-grid">
+            <a class="occ-card reveal" href="menu.html?occ=birthday-cakes" style="--g:linear-gradient(135deg,#e8705a,#f5a623)"><i class="fas fa-cake-candles"></i><span>Birthday</span></a>
+            <a class="occ-card reveal" href="menu.html?occ=all-anniversary" style="--g:linear-gradient(135deg,#c8503a,#e8705a)"><i class="fas fa-heart"></i><span>Anniversary</span></a>
+            <a class="occ-card reveal" href="menu.html?cat=theme&sub=all-kids" style="--g:linear-gradient(135deg,#f5a623,#f7c46b)"><i class="fas fa-child-reaching"></i><span>Kids Party</span></a>
+            <a class="occ-card reveal" href="menu.html?occ=wedding" style="--g:linear-gradient(135deg,#a33e2b,#c8503a)"><i class="fas fa-ring"></i><span>Wedding</span></a>
+            <a class="occ-card reveal" href="menu.html?occ=baby-shower" style="--g:linear-gradient(135deg,#e8705a,#f2a08f)"><i class="fas fa-baby"></i><span>Baby Shower</span></a>
+        </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-tag">Customer Favourites</span>
+            <h2>Our Best <em>Sellers</em></h2>
+            <p class="section-desc">The treats our customers keep coming back for.</p>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-card reveal" onclick="location.href='menu.html?cat=cakes'">
+                <div class="dish-image"><span class="dish-badge">Bestseller</span><img src="https://bkmedia.bakingo.com/choco-truffle-cake0005choc-BB.jpg?tr=w-640" alt="Chocolate Truffle Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <h3>Chocolate Truffle Cake</h3>
+                <p class="featured-price">₹799</p>
+            </div>
+            <div class="featured-card reveal" onclick="location.href='menu.html?cat=cakes'">
+                <div class="dish-image"><span class="dish-badge">Popular</span><img src="https://bkmedia.bakingo.com/black-forest-cake0001chbl-BBBB1.jpg.jpg?tr=w-640" alt="Black Forest Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <h3>Black Forest Cake</h3>
+                <p class="featured-price">₹799</p>
+            </div>
+            <div class="featured-card reveal" onclick="location.href='menu.html?cat=cakes'">
+                <div class="dish-image"><img src="https://bkmedia.bakingo.com/sq-choco-decadence-cupcakes-cupc1636choc-bb.jpg?tr=w-640" alt="Choco Fudge Cupcakes" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <h3>Choco Fudge Cupcakes</h3>
+                <p class="featured-price">₹399</p>
+            </div>
+            <div class="featured-card reveal" onclick="location.href='menu.html?cat=cakes'">
+                <div class="dish-image"><img src="https://bkmedia.bakingo.com/viscous-blueberry-cheesecake-cake2859blue-BB_1.jpg?tr=w-640" alt="Blueberry Cheesecake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                <h3>Blueberry Cheesecake</h3>
+                <p class="featured-price">₹849</p>
+            </div>
+        </div>
+        <div class="section-cta reveal"><a href="menu.html" class="btn-outline">View Full Menu <i class="fas fa-arrow-right"></i></a></div>
+    </section>
+
+    <!-- Why us -->
+    <section class="section why-section">
+        <div class="section-header reveal">
+            <span class="section-tag">Why Sweet Treats</span>
+            <h2>Baked with <em>Care</em></h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal"><i class="fas fa-leaf"></i><h3>100% Natural</h3><p>No preservatives, only premium ingredients sourced fresh every morning.</p></div>
+            <div class="why-card reveal"><i class="fas fa-truck"></i><h3>Fast Delivery</h3><p>Same-day delivery on orders placed before 2 PM, free above ₹999.</p></div>
+            <div class="why-card reveal"><i class="fas fa-palette"></i><h3>Custom Designs</h3><p>Tell us your vision — we'll bring any theme or flavour to life.</p></div>
+            <div class="why-card reveal"><i class="fas fa-heart"></i><h3>Made with Love</h3><p>Every single item is handcrafted, never mass-produced.</p></div>
+        </div>
+    </section>
+
+    <!-- CTA banner -->
+    <section class="cta-banner reveal">
+        <div class="cta-content">
+            <h2>Planning a Celebration?</h2>
+            <p>Let us design a custom cake that matches your occasion perfectly.</p>
+            <a href="custom-cake.html" class="btn-white">Start Designing <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

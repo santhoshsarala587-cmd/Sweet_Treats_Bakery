@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Sweet Treats Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'"><span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total">Total: <span id="cartTotal">₹0</span></div><button class="btn-primary" onclick="checkout()">Proceed to Checkout</button></div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section class="banner-slider compact" id="bannerSlider" aria-roledescription="carousel" aria-label="Contact highlights">
+        <div class="banner-track">
+            <article class="banner-slide active" style="--bg:linear-gradient(115deg,#ffe3c8,#f2a98f);--ink:#5a2210;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 1 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/fresh-fruit-cake0014fruit-A.jpg?tr=w-720" alt="Tropical Fruit and Almond Cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Get in Touch</span>
+                        <h1>Contact <em>Us</em></h1>
+                        <p>questions, feedback or a special request? we would love to hear from you</p>
+                        <a class="btn-primary" href="#contactForm">Send a Message</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#e6dcff,#c4b0ee);--ink:#3b2470;--accent:#e8705a" aria-roledescription="slide" aria-label="Slide 2 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/biscolicious-cheesecake-cake3215bisc-AAAAAA.jpg?tr=w-720" alt="Biscoff Baked Cheesecake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Visit Us</span>
+                        <h2>Visit Our <em>Bakery</em></h2>
+                        <p>come say hello and taste something fresh</p>
+                        <a class="btn-primary" href="tel:+919150175978">Call Us</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffd9e6,#f4a3c0);--ink:#6a1f3f;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 3 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/nutella-cheesecake-cake6238nutella-A.jpg?tr=w-720" alt="Nutella Cheesecake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Quick Replies</span>
+                        <h2>Chat with Us on <em>WhatsApp</em></h2>
+                        <p>orders and questions answered fast</p>
+                        <a class="btn-primary" href="https://wa.me/919150175978" target="_blank" rel="noopener">Chat Now</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button></div>
+    </section>
+
+<main id="main">
+<section class="contact-section">
+    <div class="contact-container">
+
+        <div class="contact-info reveal">
+            <div class="info-header"><h2>Let's <em>Connect</em></h2></div>
+            <p class="info-description">Reach out any way that suits you — we usually reply within a few hours.</p>
+
+            <div class="contact-cards">
+                <div class="contact-card" onclick="callNumber('9150175978')">
+                    <div class="card-icon"><i class="fas fa-phone"></i></div>
+                    <div class="card-content">
+                        <h3>Call Us</h3>
+                        <p class="phone-number">+91 91501 75978</p>
+                        <span class="card-action"><i class="fas fa-arrow-right"></i>Tap to call</span>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="sendEmail()">
+                    <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="card-content">
+                        <h3>Email Us</h3>
+                        <p>hello@sweettreats.in</p>
+                        <span class="card-action"><i class="fas fa-arrow-right"></i>Send an email</span>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openMap()">
+                    <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="card-content">
+                        <h3>Visit Us</h3>
+                        <p>42 Baker Street, Koramangala, Bengaluru</p>
+                        <span class="card-action"><i class="fas fa-arrow-right"></i>Get directions</span>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openWhatsApp()">
+                    <div class="card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="card-content">
+                        <h3>WhatsApp</h3>
+                        <p>Chat with us instantly</p>
+                        <span class="card-action"><i class="fas fa-arrow-right"></i>Start chat</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="social-links-large">
+                <a href="#" class="social-btn" onclick="openSocial('instagram')" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" onclick="openSocial('facebook')" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" onclick="openWhatsApp()" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal">
+            <div class="form-header">
+                <h2>Send us a <em>Message</em></h2>
+                <p>Fill in the details below and we'll get back to you soon.</p>
+            </div>
+
+            <div class="quick-templates">
+                <span class="template-label">Quick fill:</span>
+                <button type="button" class="template-btn" onclick="setTemplate('order')"><i class="fas fa-shopping-bag"></i> Order Query</button>
+                <button type="button" class="template-btn" onclick="setTemplate('custom')"><i class="fas fa-palette"></i> Custom Cake</button>
+                <button type="button" class="template-btn" onclick="setTemplate('feedback')"><i class="fas fa-comment"></i> Feedback</button>
+            </div>
+
+            <form class="contact-form" id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">Full Name <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="contactName" placeholder="Your name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" id="contactPhone" placeholder="98765 43210">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactEmail">Email <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <i class="fas fa-tag input-icon"></i>
+                        <select id="subject" required>
+                            <option value="">-- Select subject --</option>
+                            <option value="order">Order Query</option>
+                            <option value="custom">Custom Cake</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <i class="fas fa-chevron-down select-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span class="required">*</span></label>
+                    <div class="textarea-wrapper">
+                        <textarea id="message" rows="5" maxlength="500" placeholder="Tell us how we can help..." required></textarea>
+                        <span class="textarea-char-count" id="charCount">0/500</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit"><span class="btn-shine"></span><i class="fas fa-paper-plane"></i> Send Message</button>
+
+                <div class="form-footer">
+                    <p><i class="fas fa-shield-alt"></i> Your information is safe with us and never shared.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section reveal">
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">😊</div><div class="stat-number" id="happyCustomers">0</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-number" id="yearsExperience">0</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-number" id="ordersDelivered">0</div><div class="stat-label">Orders Delivered</div></div>
+        <div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-number" id="rating">0</div><div class="stat-label">Avg Rating</div></div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

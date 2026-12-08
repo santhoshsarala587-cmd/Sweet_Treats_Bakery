@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now - Sweet Treats Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/order.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'"><span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link active">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total">Total: <span id="cartTotal">₹0</span></div><button class="btn-primary" onclick="checkout()">Proceed to Checkout</button></div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section class="banner-slider compact" id="bannerSlider" aria-roledescription="carousel" aria-label="Order highlights">
+        <div class="banner-track">
+            <article class="banner-slide active" style="--bg:linear-gradient(115deg,#fff0c9,#f5c76b);--ink:#5a3410;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 1 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/kitkat-chocolate-cake-cake1119choco-AAA.jpg.jpg?tr=w-720" alt="Choco Wafer Crunch Cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Place Your Order</span>
+                        <h1>Order <em>Online</em></h1>
+                        <p>fresh, delicious, and delivered right to your door</p>
+                        <a class="btn-primary" href="#item">Start Your Order</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#f6d3df,#d9a2bd);--ink:#5a1a3a;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 2 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/heart-shaped-red-velvet-cake-cake1095redv-a.jpg?tr=w-720" alt="Red Velvet Heart Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Delivery</span>
+                        <h2>Free Delivery <em>Over &#8377;999</em></h2>
+                        <p>careful, on-time delivery to your door</p>
+                        <a class="btn-primary" href="menu.html">Browse Menu</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffe3c8,#f2a98f);--ink:#5a2210;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 3 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/sq-pineapple-cake0022pifr-AAAA.jpg?tr=w-720" alt="Pineapple Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Special Offer</span>
+                        <h2>Save with <em>SWEET10</em></h2>
+                        <p>10% off your first order at checkout</p>
+                        <a class="btn-primary" href="menu.html">Shop Now</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button></div>
+    </section>
+
+<main id="main">
+<section class="order-section">
+    <div class="order-container">
+        <div class="order-form-container reveal">
+            <h2>Order <em>Details</em></h2>
+            <form class="order-form" onsubmit="submitOrder(event)">
+                <div class="form-row">
+                    <div class="form-group"><label for="fullName">Full Name *</label><input type="text" id="fullName" placeholder="Your full name" required></div>
+                    <div class="form-group"><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="+91 98765 43210" required></div>
+                </div>
+                <div class="form-group"><label for="email">Email *</label><input type="email" id="email" placeholder="your@email.com" required></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item">Select Item *</label>
+                        <select id="item" required onchange="updateOrderPreview()">
+                            <option value="">-- Choose Item --</option>
+                            <optgroup label="Cakes">
+                                <option value="Chocolate Truffle Cake" data-price="799">Chocolate Truffle Cake (&#8377;799)</option>
+                                <option value="Strawberry Dream Cake" data-price="749">Strawberry Dream Cake (&#8377;749)</option>
+                                <option value="Butterscotch Cake" data-price="729">Butterscotch Cake (&#8377;729)</option>
+                                <option value="Black Forest Cake" data-price="799">Black Forest Cake (&#8377;799)</option>
+                                <option value="Carrot Walnut Cake" data-price="749">Carrot Walnut Cake (&#8377;749)</option>
+                                <option value="Tiramisu Cake" data-price="899">Tiramisu Cake (&#8377;899)</option>
+                                <option value="Half and Half Choco Vanilla Cake" data-price="749">Half and Half Choco Vanilla Cake (&#8377;749)</option>
+                                <option value="Choco Chip Truffle Cake" data-price="799">Choco Chip Truffle Cake (&#8377;799)</option>
+                                <option value="Choco Biscoff Cake" data-price="699">Choco Biscoff Cake (&#8377;699)</option>
+                                <option value="Red Velvet Choco Truffle Cake" data-price="599">Red Velvet Choco Truffle Cake (&#8377;599)</option>
+                                <option value="KitKat Chocolate Truffle Cake" data-price="579">KitKat Chocolate Truffle Cake (&#8377;579)</option>
+                                <option value="American Rich Milk Choco Cake" data-price="599">American Rich Milk Choco Cake (&#8377;599)</option>
+                                <option value="Caramel Swirl Butterscotch Drip Cake" data-price="599">Caramel Swirl Butterscotch Drip Cake (&#8377;599)</option>
+                                <option value="KitKat Swirls Drip Cake" data-price="599">KitKat Swirls Drip Cake (&#8377;599)</option>
+                                <option value="Choco Cherry Black Forest Cake" data-price="649">Choco Cherry Black Forest Cake (&#8377;649)</option>
+                                <option value="Chocolate Sensation Drip Cake" data-price="1389">Chocolate Sensation Drip Cake (&#8377;1389)</option>
+                                <option value="Marble Chocolate Cake" data-price="549">Marble Chocolate Cake (&#8377;549)</option>
+                                <option value="Rasmalai Pista Whipped Cream Cake" data-price="675">Rasmalai Pista Whipped Cream Cake (&#8377;675)</option>
+                                <option value="Ferrero Infused Celebration Cake" data-price="779">Ferrero Infused Celebration Cake (&#8377;779)</option>
+                                <option value="German Black Forest Cake" data-price="559">German Black Forest Cake (&#8377;559)</option>
+                                <option value="Drip Drop Tall Milk Choco Cake" data-price="799">Drip Drop Tall Milk Choco Cake (&#8377;799)</option>
+                                <option value="Chocolate Snicker Cake" data-price="649">Chocolate Snicker Cake (&#8377;649)</option>
+                                <option value="Cherries N Cheers Red Velvet Cake" data-price="749">Cherries N Cheers Red Velvet Cake (&#8377;749)</option>
+                                <option value="KitKat Bars Cake" data-price="649">KitKat Bars Cake (&#8377;649)</option>
+                                <option value="Golden Pineapple Paradise Cake" data-price="599">Golden Pineapple Paradise Cake (&#8377;599)</option>
+                                <option value="Milk Choco Indulgent Cake" data-price="1099">Milk Choco Indulgent Cake (&#8377;1099)</option>
+                                <option value="Chocolate Mud Cake" data-price="549">Chocolate Mud Cake (&#8377;549)</option>
+                                <option value="Crunchy Choco KitKat Cake" data-price="699">Crunchy Choco KitKat Cake (&#8377;699)</option>
+                                <option value="Choco Oreo Cake" data-price="549">Choco Oreo Cake (&#8377;549)</option>
+                                <option value="Coffee Swirl Cake" data-price="599">Coffee Swirl Cake (&#8377;599)</option>
+                                <option value="Creamy Pineapple Crown Cake" data-price="599">Creamy Pineapple Crown Cake (&#8377;599)</option>
+                                <option value="Choco Chip Cake" data-price="549">Choco Chip Cake (&#8377;549)</option>
+                                <option value="Rosette Love Red Velvet Cake" data-price="649">Rosette Love Red Velvet Cake (&#8377;649)</option>
+                                <option value="Glazed German Black Forest Cake" data-price="599">Glazed German Black Forest Cake (&#8377;599)</option>
+                                <option value="Red Velvet Cream Cake" data-price="649">Red Velvet Cream Cake (&#8377;649)</option>
+                                <option value="Heart Shape Double Delight Cake" data-price="649">Heart Shape Double Delight Cake (&#8377;649)</option>
+                                <option value="Chocolate Glaze Delicacy Cake" data-price="649">Chocolate Glaze Delicacy Cake (&#8377;649)</option>
+                                <option value="Classic Vanilla Caramel Cake" data-price="549">Classic Vanilla Caramel Cake (&#8377;549)</option>
+                                <option value="Swirly Butterscotch Drip Cake" data-price="599">Swirly Butterscotch Drip Cake (&#8377;599)</option>
+                                <option value="Eggless Hazelnut Praline Cake" data-price="649">Eggless Hazelnut Praline Cake (&#8377;649)</option>
+                                <option value="Fresh Fruits Topped Red Velvet Cake" data-price="799">Fresh Fruits Topped Red Velvet Cake (&#8377;799)</option>
+                                <option value="Red Velvet Drip Cream Cake" data-price="599">Red Velvet Drip Cream Cake (&#8377;599)</option>
+                                <option value="Crunchy Butterscotch Bliss Cake" data-price="549">Crunchy Butterscotch Bliss Cake (&#8377;549)</option>
+                                <option value="Rosette Birthday Cake" data-price="549">Rosette Birthday Cake (&#8377;549)</option>
+                                <option value="Swirl Glazed Blueberry Cake" data-price="649">Swirl Glazed Blueberry Cake (&#8377;649)</option>
+                                <option value="Cherry Kissed Black Forest Cake" data-price="599">Cherry Kissed Black Forest Cake (&#8377;599)</option>
+                                <option value="Ferrero Rocher Truffle Cake" data-price="775">Ferrero Rocher Truffle Cake (&#8377;775)</option>
+                                <option value="Heart Shape Chocolate Vanilla Cream Cake" data-price="599">Heart Shape Chocolate Vanilla Cream Cake (&#8377;599)</option>
+                                <option value="Butterscotch Crunch Designer Cake" data-price="549">Butterscotch Crunch Designer Cake (&#8377;549)</option>
+                                <option value="Rosey Heart Choco Truffle Cake" data-price="749">Rosey Heart Choco Truffle Cake (&#8377;749)</option>
+                                <option value="Gems And KitKat Truffle Cake" data-price="799">Gems And KitKat Truffle Cake (&#8377;799)</option>
+                                <option value="Silky Drip Chocolate Cake" data-price="549">Silky Drip Chocolate Cake (&#8377;549)</option>
+                                <option value="Heart Shape Fruits And Nuts Cake" data-price="849">Heart Shape Fruits And Nuts Cake (&#8377;849)</option>
+                                <option value="Tropical Pineapple Cake" data-price="549">Tropical Pineapple Cake (&#8377;549)</option>
+                                <option value="Husband N Papa Love Puzzle Cake" data-price="689">Husband N Papa Love Puzzle Cake (&#8377;689)</option>
+                                <option value="Heart Red Velvet Cake" data-price="599">Heart Red Velvet Cake (&#8377;599)</option>
+                                <option value="Butterscotch Chocolate Cake" data-price="549">Butterscotch Chocolate Cake (&#8377;549)</option>
+                                <option value="Fruits N Blooms Farewell Cake" data-price="1349">Fruits N Blooms Farewell Cake (&#8377;1349)</option>
+                                <option value="Choco Ferrero Rocher Cake" data-price="1549">Choco Ferrero Rocher Cake (&#8377;1549)</option>
+                                <option value="Tropical Fruit Cake" data-price="1449">Tropical Fruit Cake (&#8377;1449)</option>
+                                <option value="Rosette Chocolate Cake" data-price="649">Rosette Chocolate Cake (&#8377;649)</option>
+                                <option value="Gateau Black Forest Cake" data-price="549">Gateau Black Forest Cake (&#8377;549)</option>
+                                <option value="Vanilla Latte Cake" data-price="549">Vanilla Latte Cake (&#8377;549)</option>
+                                <option value="Vanilla Cream Cake" data-price="475">Vanilla Cream Cake (&#8377;475)</option>
+                                <option value="Glaze Drop Blueberry Cake" data-price="599">Glaze Drop Blueberry Cake (&#8377;599)</option>
+                                <option value="KitKat Crunch Chocolate Cake" data-price="599">KitKat Crunch Chocolate Cake (&#8377;599)</option>
+                                <option value="Love N Rose Cake" data-price="675">Love N Rose Cake (&#8377;675)</option>
+                                <option value="Yellow Glaze Vanilla Cake" data-price="549">Yellow Glaze Vanilla Cake (&#8377;549)</option>
+                                <option value="Blueberry Vanilla Cake" data-price="599">Blueberry Vanilla Cake (&#8377;599)</option>
+                                <option value="Choco Vanilla Delight Cake" data-price="549">Choco Vanilla Delight Cake (&#8377;549)</option>
+                                <option value="Irresistible Caramel Drip Cake" data-price="649">Irresistible Caramel Drip Cake (&#8377;649)</option>
+                                <option value="Happy Anniversary Rose Vanilla Cake" data-price="549">Happy Anniversary Rose Vanilla Cake (&#8377;549)</option>
+                                <option value="Lavender Vanilla Cake" data-price="549">Lavender Vanilla Cake (&#8377;549)</option>
+                                <option value="Birthday Classic Black Forest Cake" data-price="599">Birthday Classic Black Forest Cake (&#8377;599)</option>
+                                <option value="Happy Anniversary Pineapple Cake" data-price="549">Happy Anniversary Pineapple Cake (&#8377;549)</option>
+                                <option value="Delightful Butterscotch Birthday Cake" data-price="549">Delightful Butterscotch Birthday Cake (&#8377;549)</option>
+                                                            <option value="Kunafa Dream Cake" data-price="699">Kunafa Dream Cake (&#8377;699)</option>
+                                <option value="French La Opera Coffee Choco Cake" data-price="649">French La Opera Coffee Choco Cake (&#8377;649)</option>
+                                <option value="Classic Blueberry Cheesecake" data-price="829">Classic Blueberry Cheesecake (&#8377;829)</option>
+                            </optgroup>
+                            <optgroup label="Bento Cakes">
+                                <option value="Milk Choco Bento Cake" data-price="445">Milk Choco Bento Cake (&#8377;445)</option>
+                                <option value="Bubu Dudu Birthday Bento Cake" data-price="445">Bubu Dudu Birthday Bento Cake (&#8377;445)</option>
+                                <option value="Draped Bow Bento Cake" data-price="699">Draped Bow Bento Cake (&#8377;699)</option>
+                                <option value="Strawberry Milk Chocolate Bento Cake" data-price="399">Strawberry Milk Chocolate Bento Cake (&#8377;399)</option>
+                                <option value="Rainbow N Smiles Bento Cake" data-price="699">Rainbow N Smiles Bento Cake (&#8377;699)</option>
+                                <option value="Cute Couple Bento Cake" data-price="445">Cute Couple Bento Cake (&#8377;445)</option>
+                                <option value="Berry Ribbon Bento Drip Cake" data-price="699">Berry Ribbon Bento Drip Cake (&#8377;699)</option>
+                                <option value="Beary Cute Bento Cake" data-price="699">Beary Cute Bento Cake (&#8377;699)</option>
+                                <option value="Sweet Love You Bento Cake" data-price="445">Sweet Love You Bento Cake (&#8377;445)</option>
+                                <option value="Love Knot Bento Heart Cake" data-price="699">Love Knot Bento Heart Cake (&#8377;699)</option>
+                                <option value="Anniversary Calendar Bento Cake" data-price="445">Anniversary Calendar Bento Cake (&#8377;445)</option>
+                                <option value="Birthday Bento Ribbon Cake" data-price="599">Birthday Bento Ribbon Cake (&#8377;599)</option>
+                                <option value="Quirky Birthday Toast Bento Cake" data-price="445">Quirky Birthday Toast Bento Cake (&#8377;445)</option>
+                                <option value="Bubu Dudu Love Bento Cake" data-price="445">Bubu Dudu Love Bento Cake (&#8377;445)</option>
+                                <option value="Pastel Rainbow Bento Cake" data-price="445">Pastel Rainbow Bento Cake (&#8377;445)</option>
+                                <option value="Blush Bouquet Bento Cake" data-price="445">Blush Bouquet Bento Cake (&#8377;445)</option>
+                                <option value="Smiley Doodle Bento Cake" data-price="445">Smiley Doodle Bento Cake (&#8377;445)</option>
+                                <option value="ILY Heart Bento Cake" data-price="445">ILY Heart Bento Cake (&#8377;445)</option>
+                                <option value="Sweet Hug Bento Cake" data-price="445">Sweet Hug Bento Cake (&#8377;445)</option>
+                                <option value="Love Heart Bento Cake" data-price="445">Love Heart Bento Cake (&#8377;445)</option>
+                                <option value="Little Panda Bento Cake" data-price="445">Little Panda Bento Cake (&#8377;445)</option>
+                                <option value="Cute Chomp Birthday Bento Cake" data-price="445">Cute Chomp Birthday Bento Cake (&#8377;445)</option>
+                                <option value="Love Ya Milk Choco Bento Cake" data-price="445">Love Ya Milk Choco Bento Cake (&#8377;445)</option>
+                                <option value="Pushing Doodle Off The Cliff Bento Cake" data-price="445">Pushing Doodle Off The Cliff Bento Cake (&#8377;445)</option>
+                                <option value="Vintage Love Two Tiered Bento Cake" data-price="849">Vintage Love Two Tiered Bento Cake (&#8377;849)</option>
+                                <option value="Red Hearts Bento Photo Cake" data-price="445">Red Hearts Bento Photo Cake (&#8377;445)</option>
+                                <option value="Bubu Dudu Bento Cake" data-price="445">Bubu Dudu Bento Cake (&#8377;445)</option>
+                                <option value="Blushing Vanilla Heart Bento Cake" data-price="445">Blushing Vanilla Heart Bento Cake (&#8377;445)</option>
+                                <option value="Cherry Love Bento Cake" data-price="445">Cherry Love Bento Cake (&#8377;445)</option>
+                            </optgroup>
+                            <optgroup label="Theme &amp; Designer Cakes">
+                                <option value="Beautiful Butterfly Theme Cake" data-price="1429">Beautiful Butterfly Theme Cake (&#8377;1429)</option>
+                                <option value="Ronaldo Jersey Football Cake" data-price="1599">Ronaldo Jersey Football Cake (&#8377;1599)</option>
+                                <option value="Pink N Blue Baby Shower Theme Cake" data-price="729">Pink N Blue Baby Shower Theme Cake (&#8377;729)</option>
+                                <option value="Happy Birthday Bear Cake" data-price="1249">Happy Birthday Bear Cake (&#8377;1249)</option>
+                                <option value="Pink Barbie Theme Cake" data-price="1569">Pink Barbie Theme Cake (&#8377;1569)</option>
+                                <option value="Magical Unicorn Cake" data-price="729">Magical Unicorn Cake (&#8377;729)</option>
+                                <option value="Spider Man Adventure Cake" data-price="1299">Spider Man Adventure Cake (&#8377;1299)</option>
+                                <option value="AFA Argentina Football Cake" data-price="1489">AFA Argentina Football Cake (&#8377;1489)</option>
+                                <option value="Spidey Web Cake" data-price="689">Spidey Web Cake (&#8377;689)</option>
+                                <option value="Cricket Theme Birthday Cake" data-price="1019">Cricket Theme Birthday Cake (&#8377;1019)</option>
+                                <option value="Romantic Love U Hearts Cake" data-price="899">Romantic Love U Hearts Cake (&#8377;899)</option>
+                                <option value="Paris Saint Germain Football Cake" data-price="1489">Paris Saint Germain Football Cake (&#8377;1489)</option>
+                                <option value="Roblox Heroes Cake" data-price="689">Roblox Heroes Cake (&#8377;689)</option>
+                                <option value="Pretty Pink Barbie Theme Cake" data-price="829">Pretty Pink Barbie Theme Cake (&#8377;829)</option>
+                                <option value="Goal Getter Football Theme Cake" data-price="1479">Goal Getter Football Theme Cake (&#8377;1479)</option>
+                                <option value="Jungle Joy Lion Cake" data-price="1389">Jungle Joy Lion Cake (&#8377;1389)</option>
+                                <option value="Jungle Safari Cream Cake" data-price="1389">Jungle Safari Cream Cake (&#8377;1389)</option>
+                                <option value="Sweet Stripes N Heart Cake" data-price="849">Sweet Stripes N Heart Cake (&#8377;849)</option>
+                                <option value="Football Cream Cake" data-price="1249">Football Cream Cake (&#8377;1249)</option>
+                                <option value="Princess Barbie Cake" data-price="1479">Princess Barbie Cake (&#8377;1479)</option>
+                                <option value="Baby Shark Cute Cake" data-price="1389">Baby Shark Cute Cake (&#8377;1389)</option>
+                                <option value="Barbie Theme Cake" data-price="899">Barbie Theme Cake (&#8377;899)</option>
+                                <option value="Butterfly Theme Cake" data-price="999">Butterfly Theme Cake (&#8377;999)</option>
+                                <option value="Car Theme Cake" data-price="849">Car Theme Cake (&#8377;849)</option>
+                                <option value="Cartoon Theme Cake" data-price="899">Cartoon Theme Cake (&#8377;899)</option>
+                                <option value="Jungle Theme Theme Cake" data-price="1049">Jungle Theme Theme Cake (&#8377;1049)</option>
+                                <option value="Pony Theme Cake" data-price="1149">Pony Theme Cake (&#8377;1149)</option>
+                                <option value="Spiderman Theme Cake" data-price="849">Spiderman Theme Cake (&#8377;849)</option>
+                                <option value="Unicorn Theme Cake" data-price="849">Unicorn Theme Cake (&#8377;849)</option>
+                                <option value="Alphabet Theme Cake" data-price="899">Alphabet Theme Cake (&#8377;899)</option>
+                                <option value="Animal Theme Cake" data-price="1049">Animal Theme Cake (&#8377;1049)</option>
+                                <option value="Avenger Theme Cake" data-price="949">Avenger Theme Cake (&#8377;949)</option>
+                                <option value="Baby Shark Theme Cake" data-price="999">Baby Shark Theme Cake (&#8377;999)</option>
+                                <option value="Basketball Theme Cake" data-price="899">Basketball Theme Cake (&#8377;899)</option>
+                                <option value="Ben 10 Theme Cake" data-price="999">Ben 10 Theme Cake (&#8377;999)</option>
+                                <option value="Bike Theme Cake" data-price="1149">Bike Theme Cake (&#8377;1149)</option>
+                                <option value="Bluey Theme Cake" data-price="799">Bluey Theme Cake (&#8377;799)</option>
+                                <option value="Cocomelon Theme Cake" data-price="849">Cocomelon Theme Cake (&#8377;849)</option>
+                                <option value="Cricket Theme Cake" data-price="1149">Cricket Theme Cake (&#8377;1149)</option>
+                                <option value="Demon Slayer Theme Cake" data-price="1049">Demon Slayer Theme Cake (&#8377;1049)</option>
+                                <option value="Dinosaur Theme Cake" data-price="999">Dinosaur Theme Cake (&#8377;999)</option>
+                                <option value="Dog Theme Cake" data-price="1049">Dog Theme Cake (&#8377;1049)</option>
+                                <option value="Doraemon Theme Cake" data-price="899">Doraemon Theme Cake (&#8377;899)</option>
+                                <option value="Dragon Ball Theme Cake" data-price="849">Dragon Ball Theme Cake (&#8377;849)</option>
+                                <option value="Duck Theme Cake" data-price="799">Duck Theme Cake (&#8377;799)</option>
+                                <option value="Fish Theme Cake" data-price="849">Fish Theme Cake (&#8377;849)</option>
+                                <option value="Football Theme Cake" data-price="799">Football Theme Cake (&#8377;799)</option>
+                                <option value="Frozen Theme Cake" data-price="1099">Frozen Theme Cake (&#8377;1099)</option>
+                                <option value="Hulk Theme Cake" data-price="1099">Hulk Theme Cake (&#8377;1099)</option>
+                                <option value="JCB Theme Cake" data-price="1149">JCB Theme Cake (&#8377;1149)</option>
+                                <option value="Jungle Book Theme Cake" data-price="849">Jungle Book Theme Cake (&#8377;849)</option>
+                                <option value="Mickey Mouse Theme Cake" data-price="899">Mickey Mouse Theme Cake (&#8377;899)</option>
+                                <option value="Moana Theme Cake" data-price="799">Moana Theme Cake (&#8377;799)</option>
+                                <option value="Naruto Theme Cake" data-price="1099">Naruto Theme Cake (&#8377;1099)</option>
+                                <option value="Number Theme Cake" data-price="1149">Number Theme Cake (&#8377;1149)</option>
+                                <option value="Panda Theme Cake" data-price="1099">Panda Theme Cake (&#8377;1099)</option>
+                                <option value="Peppa Pig Theme Cake" data-price="899">Peppa Pig Theme Cake (&#8377;899)</option>
+                                <option value="Pikachu Theme Cake" data-price="849">Pikachu Theme Cake (&#8377;849)</option>
+                                <option value="Police Theme Cake" data-price="999">Police Theme Cake (&#8377;999)</option>
+                                <option value="Princess Theme Cake" data-price="899">Princess Theme Cake (&#8377;899)</option>
+                                <option value="Rainbow Theme Cake" data-price="1099">Rainbow Theme Cake (&#8377;1099)</option>
+                                <option value="Rapunzel Theme Cake" data-price="1099">Rapunzel Theme Cake (&#8377;1099)</option>
+                                <option value="Rudra Theme Cake" data-price="849">Rudra Theme Cake (&#8377;849)</option>
+                                <option value="Shinchan Theme Cake" data-price="1049">Shinchan Theme Cake (&#8377;1049)</option>
+                                <option value="Shiva Theme Cake" data-price="999">Shiva Theme Cake (&#8377;999)</option>
+                                <option value="Sonic Theme Cake" data-price="1149">Sonic Theme Cake (&#8377;1149)</option>
+                                <option value="Space Theme Cake" data-price="1049">Space Theme Cake (&#8377;1049)</option>
+                                <option value="Super Hero Theme Cake" data-price="1099">Super Hero Theme Cake (&#8377;1099)</option>
+                                <option value="Thomas And Friends Theme Cake" data-price="849">Thomas And Friends Theme Cake (&#8377;849)</option>
+                                <option value="Train Theme Cake" data-price="999">Train Theme Cake (&#8377;999)</option>
+                                <option value="Transformers Theme Cake" data-price="849">Transformers Theme Cake (&#8377;849)</option>
+                                <option value="Winnie The Pooh Theme Cake" data-price="949">Winnie The Pooh Theme Cake (&#8377;949)</option>
+                                <option value="KPop Demon Hunters Theme Cake" data-price="949">KPop Demon Hunters Theme Cake (&#8377;949)</option>
+                                <option value="Kuromi Theme Cake" data-price="899">Kuromi Theme Cake (&#8377;899)</option>
+                                <option value="Beach Theme Cake" data-price="849">Beach Theme Cake (&#8377;849)</option>
+                            </optgroup>
+                            <optgroup label="Desserts, Cupcakes &amp; Jar Cakes">
+                                <option value="Choco Fudge Cupcakes Pack of 6" data-price="399">Choco Fudge Cupcakes Pack of 6 (&#8377;399)</option>
+                                <option value="Red Velvet Cupcakes Pack of 6" data-price="419">Red Velvet Cupcakes Pack of 6 (&#8377;419)</option>
+                                <option value="Salted Caramel Cupcakes Pack of 6" data-price="449">Salted Caramel Cupcakes Pack of 6 (&#8377;449)</option>
+                                <option value="Oreo Cupcakes Pack of 6" data-price="449">Oreo Cupcakes Pack of 6 (&#8377;449)</option>
+                                <option value="Funfetti Vanilla Cupcakes Pack of 6" data-price="419">Funfetti Vanilla Cupcakes Pack of 6 (&#8377;419)</option>
+                                <option value="Blueberry Cupcakes Pack of 6" data-price="429">Blueberry Cupcakes Pack of 6 (&#8377;429)</option>
+                                <option value="Coffee Cupcakes Pack of 6" data-price="429">Coffee Cupcakes Pack of 6 (&#8377;429)</option>
+                                <option value="Pineapple Cupcakes Pack of 6" data-price="379">Pineapple Cupcakes Pack of 6 (&#8377;379)</option>
+                                <option value="Choco Wafer Cupcakes Pack of 6" data-price="449">Choco Wafer Cupcakes Pack of 6 (&#8377;449)</option>
+                                <option value="Choco Chip Cupcakes Pack of 6" data-price="419">Choco Chip Cupcakes Pack of 6 (&#8377;419)</option>
+                                <option value="Chocolate Muffin" data-price="99">Chocolate Muffin (&#8377;99)</option>
+                                <option value="Blueberry Muffin" data-price="99">Blueberry Muffin (&#8377;99)</option>
+                                <option value="Cinnamon Roll" data-price="99">Cinnamon Roll (&#8377;99)</option>
+                                <option value="Fresh Fruit Tart" data-price="159">Fresh Fruit Tart (&#8377;159)</option>
+                                <option value="Baklava" data-price="149">Baklava (&#8377;149)</option>
+                                <option value="Chocolate Truffle Pastry" data-price="109">Chocolate Truffle Pastry (&#8377;109)</option>
+                                <option value="Black Forest Pastry" data-price="109">Black Forest Pastry (&#8377;109)</option>
+                                <option value="Butterscotch Pastry" data-price="109">Butterscotch Pastry (&#8377;109)</option>
+                                <option value="Red Velvet Pastry" data-price="119">Red Velvet Pastry (&#8377;119)</option>
+                                <option value="Pineapple Pastry" data-price="109">Pineapple Pastry (&#8377;109)</option>
+                                <option value="Blueberry Cheesecake Slice" data-price="229">Blueberry Cheesecake Slice (&#8377;229)</option>
+                                <option value="Caramel Biscuit Cheesecake Slice" data-price="239">Caramel Biscuit Cheesecake Slice (&#8377;239)</option>
+                                <option value="Hazelnut Choco Cheesecake Slice" data-price="239">Hazelnut Choco Cheesecake Slice (&#8377;239)</option>
+                                <option value="Oreo Cheesecake Slice" data-price="239">Oreo Cheesecake Slice (&#8377;239)</option>
+                                <option value="Mawa Tres Leches" data-price="289">Mawa Tres Leches (&#8377;289)</option>
+                                <option value="Choco Tart" data-price="139">Choco Tart (&#8377;139)</option>
+                                <option value="Kunafa Chocolate Tub" data-price="269">Kunafa Chocolate Tub (&#8377;269)</option>
+                                <option value="Medovik Honey Cake Slice" data-price="169">Medovik Honey Cake Slice (&#8377;169)</option>
+                                <option value="Choco Chip Cookies Pack of 12" data-price="249">Choco Chip Cookies Pack of 12 (&#8377;249)</option>
+                                <option value="Peanut Butter Cookies Pack of 12" data-price="229">Peanut Butter Cookies Pack of 12 (&#8377;229)</option>
+                                <option value="Dark Chocolate Scoop Cookie" data-price="209">Dark Chocolate Scoop Cookie (&#8377;209)</option>
+                                <option value="Classic Fudge Brownie" data-price="149">Classic Fudge Brownie (&#8377;149)</option>
+                                <option value="Walnut Brownie" data-price="169">Walnut Brownie (&#8377;169)</option>
+                                <option value="Double Chocolate Brownie" data-price="159">Double Chocolate Brownie (&#8377;159)</option>
+                                <option value="Hazelnut Choco Brownie" data-price="179">Hazelnut Choco Brownie (&#8377;179)</option>
+                                <option value="Millionaire Brownie" data-price="189">Millionaire Brownie (&#8377;189)</option>
+                                <option value="Chocolate Mud Jar Cake" data-price="139">Chocolate Mud Jar Cake (&#8377;139)</option>
+                                <option value="Eggless Biscoff Cheesecake Jar" data-price="279">Eggless Biscoff Cheesecake Jar (&#8377;279)</option>
+                                <option value="Blueberry Jar Cake" data-price="139">Blueberry Jar Cake (&#8377;139)</option>
+                                <option value="Choco Crunch Jar" data-price="139">Choco Crunch Jar (&#8377;139)</option>
+                                <option value="Nutella Hazelnut Jar" data-price="239">Nutella Hazelnut Jar (&#8377;239)</option>
+                                <option value="Classic Chocolate Jar" data-price="139">Classic Chocolate Jar (&#8377;139)</option>
+                                <option value="Banoffee Jar Cake" data-price="279">Banoffee Jar Cake (&#8377;279)</option>
+                                <option value="Belgian Chocolate Mousse Jar" data-price="199">Belgian Chocolate Mousse Jar (&#8377;199)</option>
+                                <option value="Personalised Red Velvet Jar Cakes" data-price="369">Personalised Red Velvet Jar Cakes (&#8377;369)</option>
+                                <option value="Red Velvet Jar Cake" data-price="139">Red Velvet Jar Cake (&#8377;139)</option>
+                            </optgroup>
+                            <optgroup label="Juices &amp; Beverages">
+                                <option value="Cold Coffee" data-price="149">Cold Coffee (&#8377;149)</option>
+                                <option value="Hot Chocolate" data-price="159">Hot Chocolate (&#8377;159)</option>
+                                <option value="Iced Tea" data-price="119">Iced Tea (&#8377;119)</option>
+                                <option value="Cafe Latte" data-price="169">Cafe Latte (&#8377;169)</option>
+                                <option value="Strawberry Smoothie" data-price="179">Strawberry Smoothie (&#8377;179)</option>
+                                <option value="Vanilla Milkshake" data-price="179">Vanilla Milkshake (&#8377;179)</option>
+                                <option value="Coffee Frappe" data-price="189">Coffee Frappe (&#8377;189)</option>
+                                <option value="Fresh Orange Juice" data-price="129">Fresh Orange Juice (&#8377;129)</option>
+                                <option value="Grapefruit Orange Juice" data-price="139">Grapefruit Orange Juice (&#8377;139)</option>
+                                <option value="Watermelon Cooler" data-price="149">Watermelon Cooler (&#8377;149)</option>
+                                <option value="Orange Juice Jug" data-price="349">Orange Juice Jug (&#8377;349)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="quantity">Quantity *</label><input type="number" id="quantity" min="1" max="50" value="1" required oninput="updateOrderPreview()"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="deliveryDate">Delivery Date *</label><input type="date" id="deliveryDate" required></div>
+                    <div class="form-group">
+                        <label for="deliveryType">Delivery Type *</label>
+                        <select id="deliveryType" required onchange="toggleAddress()">
+                            <option value="">-- Select --</option>
+                            <option value="home">Home Delivery</option>
+                            <option value="pickup">Store Pickup</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="addressGroup"><label for="address">Delivery Address *</label><textarea id="address" placeholder="Enter your full delivery address..." rows="3"></textarea></div>
+                <div class="form-group"><label for="notes">Special Instructions</label><textarea id="notes" placeholder="Any special requests? (e.g., no nuts, extra cream...)" rows="3"></textarea></div>
+
+                <div class="order-summary" id="orderSummary" style="display:none">
+                    <div class="summary-item"><span>Item total</span><span id="summaryItemTotal">₹0</span></div>
+                    <div class="summary-total"><span>Estimated Total (before delivery)</span><span id="summaryGrandTotal">₹0</span></div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full"><i class="fas fa-lock"></i> Continue to Payment</button>
+            </form>
+        </div>
+
+        <div class="order-info reveal">
+            <div class="info-card">
+                <h3><i class="fas fa-box"></i> Order Info</h3>
+                <ul>
+                    <li><i class="fas fa-clock"></i> Orders before 2 PM — same day delivery</li>
+                    <li><i class="fas fa-truck"></i> Free delivery above ₹999</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Delivery within 10 km radius</li>
+                    <li><i class="fas fa-phone"></i> Call: +91 91501 75978</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-credit-card"></i> Payment Methods</h3>
+                <div class="payment-methods"><span>UPI</span><span>Credit Card</span><span>Debit Card</span><span>Net Banking</span><span>Cash on Delivery</span></div>
+            </div>
+            <div class="info-card highlight">
+                <h3><i class="fas fa-gift"></i> Special Offer!</h3>
+                <p>Get <strong>10% OFF</strong> on your first order!</p>
+                <p>Use code <strong class="promo-code">SWEET10</strong> at checkout</p>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/order.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

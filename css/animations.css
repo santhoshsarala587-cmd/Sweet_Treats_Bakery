@@ -1,0 +1,82 @@
+/* ===== Dynamic animations (all switched off for prefers-reduced-motion) ===== */
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(26px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
+@keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -30px) scale(1.12); } 66% { transform: translate(-30px, 28px) scale(.92); } }
+@keyframes shimmer { to { background-position: -200% center; } }
+@keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(200,80,58,.45); } 50% { box-shadow: 0 0 0 9px rgba(200,80,58,0); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes cartBump { 0% { transform: scale(1); } 30% { transform: scale(1.3) rotate(-10deg); } 60% { transform: scale(.92) rotate(6deg); } 100% { transform: scale(1); } }
+@keyframes badgePop { 0% { transform: scale(1); } 40% { transform: scale(1.7); } 100% { transform: scale(1); } }
+@keyframes rippleOut { to { transform: scale(3.4); opacity: 0; } }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes navDrop { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes barRise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
+body { animation: pageIn .6s ease both; }
+body.leaving { opacity: 0; transition: opacity .25s ease; }
+.navbar { animation: navDrop .6s cubic-bezier(.2,.8,.2,1) both; }
+.cat-bar { animation: barRise .7s .15s cubic-bezier(.2,.8,.2,1) both; }
+
+#scrollProgress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1200; background: var(--grad); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* shimmering italic words in headings */
+h1 em, h2 em { background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: shimmer 5s linear infinite; }
+.page-hero h1 em { background: linear-gradient(90deg, #fff, #ffe2a8, #fff); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; }
+
+/* hero */
+.hero { position: relative; }
+.hero::before, .hero::after { content: ''; position: absolute; z-index: 0; border-radius: 50%; filter: blur(60px); opacity: .45; pointer-events: none; }
+.hero::before { width: 360px; height: 360px; background: #f5a623; top: 40px; right: 6%; animation: blob 14s ease-in-out infinite; }
+.hero::after { width: 300px; height: 300px; background: #e8705a; bottom: 0; left: 2%; animation: blob 18s ease-in-out infinite reverse; }
+.hero > *:not(canvas) { position: relative; z-index: 1; }
+.hero-visual { transition: transform .25s ease-out; will-change: transform; }
+.hero-visual img { animation: floaty 7s ease-in-out infinite; }
+.page-hero { position: relative; }
+.page-hero > *:not(canvas) { position: relative; z-index: 1; }
+.sprinkle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* reveal variants (JS sets data-anim) */
+.reveal[data-anim="left"] { transform: translateX(-46px); }
+.reveal[data-anim="right"] { transform: translateX(46px); }
+.reveal[data-anim="zoom"] { transform: scale(.86); }
+.reveal[data-anim="flip"] { transform: perspective(800px) rotateX(16deg) translateY(30px); }
+.reveal.visible[data-anim] { transform: none; }
+.menu-card.pop-in { animation: popIn .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+/* nav details */
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform .35s ease; }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+.brand-icon { display: inline-block; }
+.nav-brand:hover .brand-icon { animation: wiggle .6s ease; }
+.nav-cart.bump { animation: cartBump .6s ease; }
+.cart-count.pop { animation: badgePop .5s ease; }
+.dish-badge { animation: pulseGlow 2.6s ease-in-out infinite; }
+
+/* image shine on hover */
+.dish-image { position: relative; overflow: hidden; }
+.dish-image::after { content: ''; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); pointer-events: none; transition: left .9s ease; }
+.menu-card:hover .dish-image::after, .featured-card:hover .dish-image::after { left: 130%; }
+.menu-card .dish-image img, .featured-card .dish-image img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.menu-card:hover .dish-image img, .featured-card:hover .dish-image img { transform: scale(1.1); }
+
+/* buttons: ripple + lift */
+.btn-primary, .btn-outline, .btn-white, .btn-add, .filter-btn, .menu-subchip { position: relative; overflow: hidden; }
+.quick-add { overflow: hidden; }
+.ripple { position: absolute; border-radius: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; background: rgba(255,255,255,.55); transform: scale(0); animation: rippleOut .65s ease-out forwards; pointer-events: none; }
+.btn-outline .ripple, .btn-add .ripple, .filter-btn .ripple, .menu-subchip .ripple { background: rgba(200,80,58,.28); }
+.btn-primary:hover, .btn-white:hover { transform: translateY(-3px); }
+
+/* fly-to-cart + confetti */
+.fly-item { position: fixed; z-index: 2000; pointer-events: none; border-radius: 16px; object-fit: cover; box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+.confetti-bit { position: fixed; z-index: 2000; pointer-events: none; width: 8px; height: 12px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .marquee-track { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    h1 em, h2 em { -webkit-text-fill-color: initial; color: var(--primary); background: none; }
+}

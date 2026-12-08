@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Cake - Sweet Treats Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/custom-cake.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'"><span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link active">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total">Total: <span id="cartTotal">₹0</span></div><button class="btn-primary" onclick="checkout()">Proceed to Checkout</button></div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section class="banner-slider compact" id="bannerSlider" aria-roledescription="carousel" aria-label="Custom Cake highlights">
+        <div class="banner-track">
+            <article class="banner-slide active" style="--bg:linear-gradient(115deg,#fff0c9,#f5c76b);--ink:#5a3410;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 1 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/fantasy-barbie-cake-bg-them2655flav-A_0.jpg?tr=w-720" alt="Pink Princess Barbie Cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Design Your Dream Cake</span>
+                        <h1>Custom <em>Cake Order</em></h1>
+                        <p>tell us your vision and we will bring it to life, one layer at a time</p>
+                        <a class="btn-primary" href="#customForm">Start Designing</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#f6d3df,#d9a2bd);--ink:#5a1a3a;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 2 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/jungle-paradise-theme-cake-bg-them3340flav-AA.jpg?tr=w-720" alt="Jungle Paradise Theme Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Character &amp; Theme</span>
+                        <h2>Theme Cakes <em>Made to Order</em></h2>
+                        <p>from superheroes to princess castles</p>
+                        <a class="btn-primary" href="menu.html?cat=theme">See Theme Cakes</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffe3c8,#f2a98f);--ink:#5a2210;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 3 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/glamour-makeup-theme-cake-them4889flav-A.jpg?tr=w-720" alt="Glamour Makeup Theme Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Big Celebrations</span>
+                        <h2>Wedding &amp; Party <em>Showstoppers</em></h2>
+                        <p>tiered, floral and fully personalised</p>
+                        <a class="btn-primary" href="menu.html?occ=wedding">See Ideas</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button></div>
+    </section>
+
+<main id="main">
+<section class="custom-section">
+    <div class="custom-intro reveal">
+        <img src="https://bkmedia.bakingo.com/rosy-petals-valentines-heart-cake-them5739flav-A.jpg?tr=w-800" alt="A rose-petal heart celebration cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)">
+    </div>
+
+    <div class="custom-container">
+        <form class="custom-form reveal" id="customForm" onsubmit="submitCustomOrder(event)">
+            <h2>Tell Us Your <em>Requirements</em></h2>
+
+            <div class="form-row">
+                <div class="form-group"><label for="fullName">Full Name *</label><input type="text" id="fullName" placeholder="Your full name" required></div>
+                <div class="form-group"><label for="phone">Phone *</label><input type="tel" id="phone" placeholder="+91 98765 43210" required></div>
+            </div>
+            <div class="form-group"><label for="email">Email *</label><input type="email" id="email" placeholder="your@email.com" required></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="occasion">Occasion *</label>
+                    <select id="occasion" required>
+                        <option value="">-- Select occasion --</option>
+                        <option>Birthday</option><option>Wedding</option><option>Anniversary</option>
+                        <option>Baby Shower</option><option>Graduation</option><option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cakeSize">Cake Size *</label>
+                    <select id="cakeSize" required>
+                        <option value="">-- Select size --</option>
+                        <option value="1kg">1 kg (serves 8-10)</option>
+                        <option value="1.5kg">1.5 kg (serves 12-15)</option>
+                        <option value="2kg">2 kg (serves 18-20)</option>
+                        <option value="3kg">3 kg (serves 25-30)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tiers">Number of Tiers</label>
+                    <select id="tiers">
+                        <option value="one">Single Tier</option>
+                        <option value="two">Two Tiers</option>
+                        <option value="three">Three Tiers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="flavour">Flavour *</label>
+                    <select id="flavour" required>
+                        <option value="">-- Select flavour --</option>
+                        <option>Chocolate</option><option>Vanilla</option><option>Red Velvet</option>
+                        <option>Strawberry</option><option>Butterscotch</option><option>Lemon</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group"><label for="theme">Theme / Design Idea *</label><textarea id="theme" rows="3" placeholder="Describe the design, colours, characters or theme you have in mind..." required></textarea></div>
+
+            <div class="form-group">
+                <label>Dietary Requirements</label>
+                <div class="dietary-checks">
+                    <label class="check-pill"><input type="checkbox" id="eggless"> Eggless</label>
+                    <label class="check-pill"><input type="checkbox" id="vegan"> Vegan</label>
+                    <label class="check-pill"><input type="checkbox" id="glutenFree"> Gluten Free</label>
+                    <label class="check-pill"><input type="checkbox" id="sugarFree"> Sugar Free</label>
+                    <label class="check-pill"><input type="checkbox" id="nutFree"> Nut Free</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="fileInput">Reference Images (optional)</label>
+                <input type="file" id="fileInput" accept="image/*" multiple>
+                <div class="file-preview" id="filePreview"></div>
+            </div>
+
+            <div class="form-group"><label for="deliveryDate">Delivery Date *</label><input type="date" id="deliveryDate" required></div>
+
+            <button type="submit" class="btn-primary btn-full"><i class="fas fa-birthday-cake"></i> Submit Custom Request</button>
+        </form>
+
+        <aside class="estimator-card reveal">
+            <h3><i class="fas fa-calculator"></i> Price Estimator</h3>
+            <div class="estimate-row"><span>Base Cake</span><span id="baseCost">₹1,200</span></div>
+            <div class="estimate-row"><span>Design &amp; Tiers</span><span id="designCost">₹500</span></div>
+            <div class="estimate-row"><span>Dietary Add-ons</span><span id="dietaryCost">₹0</span></div>
+            <div class="estimate-total"><span>Estimated Total</span><span id="estimatedTotal">₹1,700</span></div>
+            <p class="estimate-note">Final price confirmed after we review your design request.</p>
+        </aside>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/custom-cake.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

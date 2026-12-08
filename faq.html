@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ &amp; Reviews - Sweet Treats Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/faq.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'"><span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="faq.html" class="nav-link active">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total">Total: <span id="cartTotal">₹0</span></div><button class="btn-primary" onclick="checkout()">Proceed to Checkout</button></div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section class="banner-slider compact" id="bannerSlider" aria-roledescription="carousel" aria-label="Faq highlights">
+        <div class="banner-track">
+            <article class="banner-slide active" style="--bg:linear-gradient(115deg,#ffd9e6,#f4a3c0);--ink:#6a1f3f;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 1 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/oreo-chocolate-drip-cake-cake3968choc-a.jpg.jpg?tr=w-720" alt="Oreo Chocolate Drip Cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">We Are Here to Help</span>
+                        <h1>Frequently Asked <em>Questions</em></h1>
+                        <p>everything you need to know about our cakes, orders and delivery</p>
+                        <a class="btn-primary" href="contact.html">Contact Us</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#d8f0dd,#8fcfa0);--ink:#173d24;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 2 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/nutty-ferrero-rocher-chocolate-cake-cake3754ferr-aaa.jpg?tr=w-720" alt="Ferrero Rocher Chocolate Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Happy Customers</span>
+                        <h2>Loved by <em>5,000+ Customers</em></h2>
+                        <p>read what people say about us and share your own review</p>
+                        <a class="btn-primary" href="#reviewForm">Read Reviews</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#fff0c9,#f5c76b);--ink:#5a3410;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 3 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/trippy-trio-cake-cake2858choc-CCCC.jpg?tr=w-720" alt="Trio Mousse Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Good to Know</span>
+                        <h2>Delivery &amp; <em>Payments</em></h2>
+                        <p>card, UPI or net banking, plus a downloadable bill</p>
+                        <a class="btn-primary" href="order.html">Order Now</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button></div>
+    </section>
+
+<main id="main">
+<section class="faq-section">
+    <div class="faq-header reveal"><span class="section-tag">Quick answers</span><h2>How can we <em>help?</em></h2></div>
+    <div class="faq-categories reveal">
+        <button class="category-btn active" onclick="filterFAQ('all', this)">All</button>
+        <button class="category-btn" onclick="filterFAQ('orders', this)">Orders</button>
+        <button class="category-btn" onclick="filterFAQ('delivery', this)">Delivery</button>
+        <button class="category-btn" onclick="filterFAQ('cakes', this)">Custom Cakes</button>
+        <button class="category-btn" onclick="filterFAQ('payment', this)">Payment</button>
+    </div>
+    <div class="faq-list">
+        <article class="faq-item reveal" data-category="orders"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-shopping-bag"></i><span>How far in advance should I place an order?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>For regular cakes, please order at least 24 hours ahead. Custom and tiered cakes need 3–5 days' notice so we can make every detail perfect.</p></div></article>
+        <article class="faq-item reveal" data-category="delivery"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-truck"></i><span>Do you offer home delivery?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>Yes. We deliver across Bengaluru. Delivery is free on orders above ₹999; a small delivery fee applies to other orders.</p></div></article>
+        <article class="faq-item reveal" data-category="delivery"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-clock"></i><span>When will my order be delivered?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>You can select your preferred delivery date and time slot during checkout. Our usual delivery hours are 9 AM to 8 PM.</p></div></article>
+        <article class="faq-item reveal" data-category="cakes"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-palette"></i><span>Can I order a custom cake?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>Absolutely! Use our <a href="custom-cake.html">custom cake form</a> to share your flavour, size and design ideas. We will confirm the details before baking.</p></div></article>
+        <article class="faq-item reveal" data-category="cakes"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-leaf"></i><span>Do you have eggless or vegan options?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>We offer eggless cakes for many flavours. Please mention dietary requirements while ordering, and our team will confirm the available options.</p></div></article>
+        <article class="faq-item reveal" data-category="payment"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-credit-card"></i><span>Which payment methods do you accept?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>We accept UPI, cards, net banking and cash on pickup. Payment instructions are shown when you place your order.</p></div></article>
+        <article class="faq-item reveal" data-category="orders"><button class="faq-question" onclick="toggleFAQ(this)"><span class="question-content"><i class="fas fa-rotate-left"></i><span>Can I cancel or change my order?</span></span><i class="fas fa-chevron-down arrow"></i></button><div class="faq-answer"><p>Please contact us as soon as possible. Changes are possible before preparation begins; custom cakes may have a cancellation charge after work has started.</p></div></article>
+    </div>
+    <div class="still-questions reveal"><div class="questions-card"><i class="fas fa-comments"></i><h3>Still have a question?</h3><p>Our friendly team would love to help.</p><div class="questions-actions"><a class="action-btn" href="contact.html">Contact Us</a><a class="action-btn outline" href="tel:+919150175978">Call Us</a></div></div></div>
+</section>
+
+<section class="reviews-section">
+    <div class="reviews-header reveal"><span class="section-tag">Share your experience</span><h2>Customer <em>Reviews</em></h2><p>Your feedback helps us make every celebration sweeter.</p></div>
+    <div class="reviews-container">
+        <div class="review-form-card reveal">
+            <div class="rating-summary"><div class="average-rating"><span class="average-number">4.9</span><div class="average-stars star-row"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><span class="total-reviews">Based on happy customer reviews</span></div></div>
+            <h3>Leave a review</h3>
+            <form class="review-form" id="reviewForm" onsubmit="submitReview(event)">
+                <div class="form-group"><label for="reviewName">Your name <span class="required">*</span></label><input id="reviewName" required></div>
+                <div class="form-group"><label for="reviewProduct">What did you order?</label><select id="reviewProduct"><option value="Cake">Cake</option><option value="Cupcakes">Cupcakes</option><option value="Pastries">Pastries</option><option value="Custom Cake">Custom Cake</option></select></div>
+                <div class="form-group"><label for="ratingValue">Your rating <span class="required">*</span></label>
+                    <div class="rating-container"><div class="rating-stars star-row">
+                        <i class="far fa-star" onclick="setRating(1)"></i><i class="far fa-star" onclick="setRating(2)"></i><i class="far fa-star" onclick="setRating(3)"></i><i class="far fa-star" onclick="setRating(4)"></i><i class="far fa-star" onclick="setRating(5)"></i>
+                    </div><span class="rating-text" id="ratingText">Select a rating</span></div>
+                    <input type="hidden" id="ratingValue">
+                </div>
+                <div class="form-group"><label for="reviewText">Your review <span class="required">*</span></label><textarea id="reviewText" maxlength="500" required placeholder="Tell us about your Sweet Treats experience..."></textarea><span class="review-char-count" id="reviewCharCount">0/500</span></div>
+                <button class="btn-submit" type="submit">Post Review</button>
+            </form>
+        </div>
+        <div class="recent-reviews-column reveal">
+            <h3>Recent reviews</h3>
+            <div class="reviews-list" id="reviewsList">
+                <article class="review-card"><div class="review-card-header"><div class="reviewer-info"><div class="reviewer-avatar">P</div><div><h4>Priya Sharma</h4><div class="review-rating star-row"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div></div><div class="review-content"><p>"The chocolate truffle cake was absolutely divine. Everyone loved it!"</p><span class="review-product">Ordered: Chocolate Truffle Cake</span></div></article>
+                <article class="review-card"><div class="review-card-header"><div class="reviewer-info"><div class="reviewer-avatar">R</div><div><h4>Rahul Verma</h4><div class="review-rating star-row"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div></div></div></div><div class="review-content"><p>"Ordered a custom cake for my daughter's birthday, it turned out even better than I imagined."</p><span class="review-product">Ordered: Custom Cake</span></div></article>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/faq.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

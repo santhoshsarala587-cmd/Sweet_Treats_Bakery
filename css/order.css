@@ -1,0 +1,248 @@
+/* Order Page Styles - Based on Home Page Theme */
+
+/* Order Section */
+.order-section {
+    padding: 72px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .order-section {
+        padding: 48px 18px;
+    }
+}
+
+.order-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 38px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .order-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* Order Form */
+.order-form-container {
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 38px;
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+@media (max-width: 768px) {
+    .order-form-container {
+        padding: 25px;
+    }
+}
+
+.order-form-container h2 {
+    font-family: var(--fd);
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.order-form-container h2 em {
+    font-style: italic;
+    color: var(--primary);
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: var(--rs);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    transition: var(--tr);
+    outline: none;
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(200, 80, 58, 0.1);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: var(--primary);
+}
+
+/* Order Info Sidebar */
+.order-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--r);
+    padding: 25px;
+    transition: var(--tr);
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.info-card h3 {
+    font-family: var(--fd);
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.info-card li i {
+    color: var(--primary);
+    margin-top: 3px;
+    min-width: 16px;
+}
+
+.info-card.highlight {
+    background: var(--grad);
+    border-color: transparent;
+}
+
+.info-card.highlight h3,
+.info-card.highlight p,
+.info-card.highlight .promo-code {
+    color: var(--white);
+}
+
+.info-card.highlight p {
+    margin-bottom: 10px;
+}
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.payment-methods span {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    transition: var(--tr);
+}
+
+.payment-methods span:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.promo-code {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+/* Address Group */
+#addressGroup {
+    transition: var(--tr);
+}
+
+/* Order Summary */
+.order-summary {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--text-mid);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid var(--border);
+    font-family: var(--fd);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}

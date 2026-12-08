@@ -1,0 +1,347 @@
+/* About Page Styles - Based on Home Page Theme */
+
+/* About Section */
+.about-section {
+    padding: 72px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 48px 18px;
+    }
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+@media (max-width: 1024px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.about-text .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--primary);
+    background: rgba(200, 80, 58, 0.1);
+    padding: 5px 15px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.about-text h2 {
+    font-family: var(--fd);
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-text h2 em {
+    font-style: italic;
+    color: var(--primary);
+}
+
+.about-text p {
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+@media (max-width: 480px) {
+    .about-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    background: var(--cream);
+    border-radius: var(--rs);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    transition: var(--tr);
+}
+
+.highlight-item:hover {
+    transform: translateX(5px);
+    background: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.highlight-item i {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+}
+
+.about-image-box {
+    width: 360px;
+    height: 400px;
+    border-radius: 22px 22px 75px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 18px 48px var(--shadow);
+    animation: floatImage 4s ease-in-out infinite;
+    overflow: hidden;
+}
+
+.about-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .about-image-box {
+        width: 100%;
+        height: 300px;
+    }
+}
+
+@keyframes floatImage {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.about-badge {
+    position: absolute;
+    bottom: -18px;
+    right: -18px;
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 18px 22px;
+    text-align: center;
+    box-shadow: 0 7px 22px var(--shadow-dark);
+    border: 2px solid var(--border);
+}
+
+@media (max-width: 480px) {
+    .about-badge {
+        padding: 12px 16px;
+        bottom: -10px;
+        right: -10px;
+    }
+}
+
+.about-badge strong {
+    display: block;
+    font-family: var(--fd);
+    font-size: 1.7rem;
+    color: var(--primary);
+}
+
+.about-badge span {
+    font-size: 0.77rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Team Section */
+.team-section {
+    background: var(--white);
+    padding: 72px 40px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 34px 22px;
+    text-align: center;
+    border: 2px solid var(--border);
+    transition: var(--tr);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transition: var(--tr);
+}
+
+.team-card:hover::before {
+    transform: scaleX(1);
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px var(--shadow);
+}
+
+.team-avatar {
+    font-size: 4.2rem;
+    margin-bottom: 14px;
+    animation: pulse 3s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.team-card h3 {
+    font-family: var(--fd);
+    font-size: 1.15rem;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+}
+
+.team-role {
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.team-card p {
+    color: var(--text-light);
+    font-size: 0.87rem;
+    line-height: 1.6;
+}
+
+/* Values Section */
+.values-section {
+    background: var(--grad-soft);
+    padding: 72px 40px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.value-card {
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 26px 18px;
+    text-align: center;
+    border: 2px solid var(--border);
+    transition: var(--tr);
+}
+
+.value-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.value-icon {
+    font-size: 2.4rem;
+    margin-bottom: 13px;
+    transition: var(--tr);
+}
+.value-icon i { color: var(--primary); }
+
+.value-card:hover .value-icon {
+    transform: scale(1.2);
+}
+
+.value-card h3 {
+    font-family: var(--fd);
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+
+.value-card p {
+    color: var(--text-light);
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

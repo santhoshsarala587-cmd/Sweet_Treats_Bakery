@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Sweet Treats Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/Root.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/megamenu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+    <div class="nav-brand" role="button" aria-label="Sweet Treats home" onclick="location.href='home.html'"><span class="brand-icon">🎂</span><span class="brand-name">Sweet Treats</span></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link active">About Us</a></li>
+        <li><a href="menu.html" class="nav-link">Our Menu</a></li>
+        <li><a href="order.html" class="nav-link">Order Now</a></li>
+        <li><a href="custom-cake.html" class="nav-link">Custom Cake</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="faq.html" class="nav-link">FAQ &amp; Reviews</a></li>
+    </ul>
+    <div class="nav-cart" onclick="toggleCart()" role="button" aria-label="Open cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></div>
+    <div class="hamburger" onclick="toggleMenu()" role="button" aria-label="Open menu"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty 🎂</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Total: <span id="cartTotal">₹0</span></div>
+        <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<section class="banner-slider compact" id="bannerSlider" aria-roledescription="carousel" aria-label="About highlights">
+        <div class="banner-track">
+            <article class="banner-slide active" style="--bg:linear-gradient(115deg,#fff0c9,#f5c76b);--ink:#5a3410;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 1 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/rocher-brulee-cake-cake6419ferr-AAA.jpg?tr=w-720" alt="Rocher Brulee Cake" loading="eager" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Our Story</span>
+                        <h1>About <em>Sweet Treats</em></h1>
+                        <p>where every cake is crafted with passion and every bite is a memory</p>
+                        <a class="btn-primary" href="menu.html">Explore Menu</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#f6d3df,#d9a2bd);--ink:#5a1a3a;--accent:#f5a623" aria-roledescription="slide" aria-label="Slide 2 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/sq-scrumptious-tiramisu-cake-cake2636exot-AAAA.jpg?tr=w-720" alt="Eggless Tiramisu Cake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Our Promise</span>
+                        <h2>Baked Fresh, <em>Every Morning</em></h2>
+                        <p>real butter, real cream and no shortcuts</p>
+                        <a class="btn-primary" href="order.html">Order Now</a>
+                    </div>
+                </div>
+            </article>
+            <article class="banner-slide" style="--bg:linear-gradient(115deg,#ffe3c8,#f2a98f);--ink:#5a2210;--accent:#c8503a" aria-roledescription="slide" aria-label="Slide 3 of 3">
+                <div class="banner-inner">
+                    <div class="banner-visual"><img src="https://bkmedia.bakingo.com/viscous-blueberry-cheesecake-cake2859blue-AAA.jpg?tr=w-720" alt="Blueberry Cheesecake" loading="lazy" referrerpolicy="no-referrer" onerror="removeBrokenImage(this)"></div>
+                    <div class="banner-copy">
+                        <span class="banner-kicker">Celebrations</span>
+                        <h2>Made for Your <em>Special Moments</em></h2>
+                        <p>birthdays, weddings and everything sweet in between</p>
+                        <a class="btn-primary" href="custom-cake.html">Design a Cake</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <button class="banner-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="banner-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        <div class="banner-dots" role="tablist" aria-label="Choose slide"><button class="banner-dot" role="tab" aria-label="Go to slide 1" aria-selected="true"></button><button class="banner-dot" role="tab" aria-label="Go to slide 2" aria-selected="false"></button><button class="banner-dot" role="tab" aria-label="Go to slide 3" aria-selected="false"></button></div>
+    </section>
+
+<main id="main">
+<section class="about-section">
+    <div class="about-grid">
+        <div class="about-text reveal">
+            <span class="section-tag">Est. 2014</span>
+            <h2>A Bakery Born from <em>Passion</em></h2>
+            <p>Sweet Treats Bakery started in a small home kitchen with one simple dream — to bring joy to every celebration through beautifully crafted cakes and pastries.</p>
+            <p>Founded by master baker <strong>Mrs. Meena Krishnan</strong>, our bakery has grown from a neighborhood favorite to the most loved cake destination in the city. With over 10 years of experience, we still bake every item by hand using the finest ingredients.</p>
+            <p>Whether it's a birthday, wedding, baby shower, or just a Tuesday treat — we're here to make your moments sweeter!</p>
+            <div class="about-highlights">
+                <div class="highlight-item"><i class="fas fa-leaf"></i> 100% Natural Ingredients</div>
+                <div class="highlight-item"><i class="fas fa-heart"></i> Made with Love</div>
+                <div class="highlight-item"><i class="fas fa-truck"></i> Free Delivery ₹999+</div>
+                <div class="highlight-item"><i class="fas fa-clock"></i> Fresh Baked Daily</div>
+            </div>
+        </div>
+        <div class="about-image reveal">
+            <div class="about-image-box">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Our head baker at work" onerror="removeBrokenImage(this)">
+                <div class="about-badge"><strong>10+ Years</strong><span>of Baking Excellence</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="team-section">
+    <div class="section-header reveal"><span class="section-tag">Meet the Team</span><h2>The Bakers Behind the <em>Magic</em></h2></div>
+    <div class="team-grid">
+        <div class="team-card reveal"><div class="team-avatar">👩‍🍳</div><h3>Mrs. Meena Krishnan</h3><p class="team-role">Head Baker &amp; Founder</p><p>15 years of experience in artisan baking and pastry arts.</p></div>
+        <div class="team-card reveal"><div class="team-avatar">👨‍🍳</div><h3>Chef Arjun Nair</h3><p class="team-role">Cake Designer</p><p>Specializes in sculpted and themed cake artistry.</p></div>
+        <div class="team-card reveal"><div class="team-avatar">👩‍🍳</div><h3>Deepa Suresh</h3><p class="team-role">Pastry Chef</p><p>Expert in French pastries, macarons &amp; delicate desserts.</p></div>
+    </div>
+</section>
+
+<section class="values-section">
+    <div class="section-header reveal"><span class="section-tag">Our Values</span><h2>What We <em>Stand For</em></h2></div>
+    <div class="values-grid">
+        <div class="value-card reveal"><div class="value-icon"><i class="fas fa-leaf"></i></div><h3>Quality First</h3><p>We use only premium, fresh ingredients — no preservatives.</p></div>
+        <div class="value-card reveal"><div class="value-icon"><i class="fas fa-heart"></i></div><h3>Made with Love</h3><p>Every cake is handcrafted with care and attention to detail.</p></div>
+        <div class="value-card reveal"><div class="value-icon"><i class="fas fa-gift"></i></div><h3>Customer Delight</h3><p>Your happiness is our greatest ingredient.</p></div>
+        <div class="value-card reveal"><div class="value-icon"><i class="fas fa-seedling"></i></div><h3>Sustainability</h3><p>Eco-friendly packaging and locally sourced ingredients.</p></div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">🎂 Sweet Treats Bakery</div>
+            <p>Handcrafted with love, baked to perfection. Making every celebration sweeter since 2014.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="order.html">Order Now</a></li>
+                <li><a href="custom-cake.html">Custom Cake</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faq.html">FAQ &amp; Reviews</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> 42 Baker Street, Koramangala, Bengaluru</p>
+            <p><i class="fas fa-phone"></i> +91 91501 75978</p>
+            <p><i class="fas fa-envelope"></i> hello@sweettreats.in</p>
+            <p><i class="fas fa-clock"></i> Mon–Sat: 8AM–9PM | Sun: 9AM–6PM</p>
+        </div>
+        <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Get exclusive deals &amp; updates!</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="your@email.com">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Sweet Treats Bakery. All rights reserved. Made with ❤️ &amp; 🎂</p></div>
+</footer>
+
+<button class="back-to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/about.js"></script>
+    <script src="js/nav-data.js"></script>
+    <script src="js/megamenu.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>
