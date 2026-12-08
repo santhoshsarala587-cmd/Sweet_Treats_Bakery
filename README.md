@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎂 Sweet Treats Bakery
 
 A modern, fully responsive bakery website with an online menu, shopping cart, multi-method checkout and downloadable bills. Built with pure **HTML, CSS and JavaScript**, with no frameworks, no build step and no dependencies to install.
@@ -235,3 +236,6 @@ Latest versions of Chrome, Edge, Firefox and Safari, on desktop and mobile.
 ---
 
 <p align="center">Made with ❤️ and a lot of sugar</p>
+=======
+# Sweet_Treats_Bakery
+>>>>>>> origin/main
