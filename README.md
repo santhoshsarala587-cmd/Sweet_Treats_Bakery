@@ -8,6 +8,8 @@ A modern, fully responsive bakery website with an online menu, shopping cart, mu
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Status](https://img.shields.io/badge/status-demo-orange)
 
+Live Site: https://sweetora-studio.vercel.app
+
 ---
 
 ## Table of Contents
@@ -119,34 +121,6 @@ sweet-treats-bakery/
     ├── animations.js     # dynamic effects
     └── home.js, order.js, custom-cake.js,
         contact.js, faq.js, about.js
-```
-
-## Getting Started
-
-No installation is needed.
-
-**Option 1: open directly**
-1. Download or clone the project.
-2. Open `home.html` (or `index.html`) in any modern browser.
-
-**Option 2: run a local server (recommended)**
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`. Any static server works, including the VS Code *Live Server* extension.
-
-> An internet connection is needed for product photos, icons, fonts, the UPI QR code and the PDF bill. All of these are loaded from remote hosts.
-
-## Configuration
-
-Business details are defined at the top of `js/cart.js`:
-
-```js
-const BAKERY_NAME = 'Sweet Treats Bakery';
-const BAKERY_PHONE = '+91 91501 75978';
-const UPI_ID = 'sweettreats@upi';      // replace with your real UPI ID
 ```
 
 Other values in the same file:
